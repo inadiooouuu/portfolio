@@ -3,6 +3,7 @@ import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { z } from "zod"
 import { Effect } from "effect"
+import { toast } from "@/shared/ui/toast"
 
 export const contactSchema = z.object({
   email: z.string().min(1, "Email Address is required").email("Invalid email address"),
@@ -63,6 +64,7 @@ export function useContactForm() {
         },
         onSuccess: () => {
           setSuccess(true)
+          toast.success("Message sent successfully.", "Thanks for reaching out — I'll reply soon.")
           form.reset({ email: "", message: "" })
           setTimeout(() => setSuccess(false), 5000)
           setLoading(false)
