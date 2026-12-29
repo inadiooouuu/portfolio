@@ -74,13 +74,7 @@ export function useProjectScroll({
           pinSpacing: true,
           anticipatePin: 0,
           invalidateOnRefresh: true,
-          scrub: 0.5,
-          snap: {
-            snapTo: (value: number) => Math.round(value * lastIndex) / lastIndex,
-            duration: { min: 0.2, max: 0.45 },
-            delay: 0.08,
-            ease: "power2.out",
-          },
+          scrub: 0.8,
           onUpdate: (self) => {
             const exactProgress = self.progress * lastIndex;
             const progressIndex = Math.min(
@@ -109,6 +103,9 @@ export function useProjectScroll({
         y: () => -lastIndex * measureStep(),
         ease: "none",
       });
+
+      // Hold so the last card settles before the pin releases
+      tl.to({}, { duration: 0.12 });
     }, stage);
 
     return () => {

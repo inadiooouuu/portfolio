@@ -53,7 +53,7 @@ export function useWorkExperienceScroll({
             pin: true,
             pinSpacing: true,
             scrub: 0.8,
-            anticipatePin: 1,
+            anticipatePin: 0,
             invalidateOnRefresh: true,
             onRefresh: (self) => {
               const eased = ease(self.progress);

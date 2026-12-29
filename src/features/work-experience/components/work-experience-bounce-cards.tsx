@@ -42,11 +42,30 @@ export function WorkExperienceBounceCards({
     return (
       <div
         ref={containerRef}
-        className="flex aspect-5/4 w-full max-w-[420px] items-center justify-center rounded-[1.5rem] border border-neutral-200 bg-neutral-50"
+        className="flex w-full max-w-[440px] items-center justify-center"
+        style={{ height: Math.round(width * 0.82) }}
       >
-        <span className="text-4xl font-medium text-neutral-300">
-          {fallbackInitial}
-        </span>
+        <div className="relative flex h-full w-full items-center justify-center">
+          <div
+            aria-hidden="true"
+            className="absolute h-[78%] w-[62%] rotate-[-8deg] rounded-[22px] border-[6px] border-white bg-neutral-100 shadow-[0_18px_40px_-24px_rgba(0,0,0,0.35)]"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute h-[78%] w-[62%] rotate-[8deg] rounded-[22px] border-[6px] border-white bg-neutral-100 shadow-[0_18px_40px_-24px_rgba(0,0,0,0.35)]"
+          />
+          <div
+            aria-label={`${alt} — no photos yet`}
+            className="relative z-10 flex h-[78%] w-[62%] flex-col items-center justify-center gap-2 rounded-[22px] border-[6px] border-white bg-gradient-to-br from-white to-neutral-100 shadow-[0_24px_50px_-28px_rgba(0,0,0,0.4)]"
+          >
+            <span className="text-4xl font-medium text-neutral-300">
+              {fallbackInitial}
+            </span>
+            <span className="text-xs tracking-[-0.01em] text-neutral-400">
+              No photos yet
+            </span>
+          </div>
+        </div>
       </div>
     );
   }

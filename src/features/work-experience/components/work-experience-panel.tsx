@@ -4,6 +4,7 @@ import { cn } from "@/shared/lib/utils";
 import type { WorkExperience } from "../types";
 import { formatDateRange } from "../utils/format-date";
 import { WorkExperienceBounceCards } from "./work-experience-bounce-cards";
+import { WAVE_COLOR_ACTIVE } from "./work-experience-wave";
 
 interface WorkExperiencePanelProps {
   experience: WorkExperience;
@@ -37,9 +38,14 @@ export function WorkExperiencePanel({
       <span
         aria-hidden="true"
         className={cn(
-          "absolute left-0 top-24 h-4 w-4 -translate-y-1/2 rounded-full border-2 border-[#111111] transition-all duration-500 ease-out",
-          isActive ? "scale-125 bg-[#111111] shadow-[0_0_12px_rgba(17,17,17,0.2)]" : "bg-white",
+          "absolute left-0 top-24 h-4 w-4 -translate-y-1/2 rounded-full border-2 transition-all duration-500 ease-out",
+          isActive && "scale-125",
         )}
+        style={{
+          borderColor: WAVE_COLOR_ACTIVE,
+          backgroundColor: isActive ? WAVE_COLOR_ACTIVE : "#ffffff",
+          boxShadow: isActive ? `0 0 12px ${WAVE_COLOR_ACTIVE}40` : undefined,
+        }}
       />
 
       <div className="grid grid-cols-[minmax(0,440px)_minmax(0,1fr)] items-center gap-14">
@@ -57,7 +63,11 @@ export function WorkExperiencePanel({
                 alt={`${experience.title} logo`}
                 className="h-10 w-10 shrink-0 rounded-full border border-gray-200 bg-gray-50 object-contain p-1"
               />
-            ) : null}
+            ) : (
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-gray-200 bg-gray-50 text-xs font-bold text-gray-400">
+                {experience.title.charAt(0)}
+              </div>
+            )}
             <h3 className="text-[clamp(1.5rem,2.4vw,2.25rem)] leading-[1.1] tracking-[-0.02em] text-[#111111]">
               {experience.title}
             </h3>

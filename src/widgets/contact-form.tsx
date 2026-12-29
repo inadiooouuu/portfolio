@@ -30,10 +30,10 @@ export function ContactForm() {
             Available for freelance projects and part-time opportunities. Say
             hello at{" "}
             <a
-              href="mailto:aji.ahmad.dev@gmail.com"
+              href="mailto:ask@ajikkk.my.id"
               className="text-[#111111] underline underline-offset-4 hover:text-gray-600 transition-colors"
             >
-              aji.ahmad.dev@gmail.com
+              ask@ajikkk.my.id
             </a>
           </p>
         </div>
