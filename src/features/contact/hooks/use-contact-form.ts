@@ -64,7 +64,7 @@ export function useContactForm() {
         },
         onSuccess: () => {
           setSuccess(true)
-          toast.success("Message sent successfully.", "Thanks for reaching out — I'll reply soon.")
+          toast.success("Message sent successfully.", "Thanks for reaching out. I'll reply soon.")
           form.reset({ email: "", message: "" })
           setTimeout(() => setSuccess(false), 5000)
           setLoading(false)

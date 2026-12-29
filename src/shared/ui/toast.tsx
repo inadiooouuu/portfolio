@@ -30,7 +30,7 @@ export function ToastProviderWrapper({
     <>
       {children}
       {/* Ding shows one toast at a time and morphs it in place on new calls. */}
-      <Toaster position="top-right" theme="light" />
+      <Toaster position="top-center" theme="light" />
     </>
   );
 }
